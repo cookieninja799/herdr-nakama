@@ -225,21 +225,22 @@ In such a clone, Grok Build’s `--trust` can let project hooks run. A Claude Co
 </tr>
 </table>
 
-1. Clone the kit, then run the installer from the root of the git repo you want the crew in:
-
-   ```bash
-   git clone <public-url>
-   cd <your-repo>
-   npx <path-to-this-checkout>
-   ```
-
-   **`herdr-nakama` isn't published to npm yet**, so clone it and run your copy as above. Once it is published, you can run it straight from npm instead:
+1. Run the installer from the root of the git repo you want the crew in.
 
    ```bash
    npx herdr-nakama
    ```
 
-   To install one exact version, name it: `npx herdr-nakama@0.1.0` (not tested from npm).
+   To install one exact version, run `npx herdr-nakama@0.1.0`.
+
+   If you want to read or change the kit first, clone it into a separate folder. Then run your copy from the root of your own repo.
+
+   ```bash
+   git clone https://github.com/cookieninja799/herdr-nakama.git
+   cd <your-repo>
+   npx <path-to-this-checkout>
+   ```
+
 2. Start your harness, then ask it to run navigator-start
 
    Start it with the start command the installer printed (`Start every navigator session with ...`), the first session too. With `--skip-skills`, ask it to read and follow `docs/agents/skills/navigator-start/SKILL.md` instead of using a shortcut. If the installer prints a different path after `Start your harness, then ask it to read and follow`, use that path instead.

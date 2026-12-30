@@ -491,16 +491,28 @@ describe('README stranger quickstart (v1 356)', () => {
   const rawReadme = readFileSync(join(REPO_ROOT, 'README.md'), 'utf8');
   const open = rawReadme.replace(/<details>[\s\S]*?<\/details>/g, '');
 
-  it('quickstart gives the clone command with <public-url> and the local install command', () => {
-    const step1 = quickstart.slice(quickstart.indexOf('\n1. '), quickstart.indexOf('\n2. Start your harness'));
+  const step1 = quickstart.slice(quickstart.indexOf('\n1. '), quickstart.indexOf('\n2. Start your harness'));
+
+  it('starts with npm in the target repo, then shows how to install from the public checkout', () => {
+    assert.match(step1.split('```')[0], /root of the git repo you want the crew in/);
     const bashBlocks = [...step1.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) =>
       m[1].split('\n').map((line) => line.trim()).filter(Boolean),
     );
-    assert.ok(bashBlocks.length >= 2, 'step 1 should show the clone/local install block and the standalone npx block');
-    assert.deepEqual(bashBlocks[0], ['git clone <public-url>', 'cd <your-repo>', 'npx <path-to-this-checkout>']);
-    assert.deepEqual(bashBlocks[1], ['npx herdr-nakama']);
-    assert.match(step1, /isn't published to npm yet/i);
-    assert.ok(step1.includes('`npx herdr-nakama@0.1.0`'), 'step 1 should keep the pinned version form');
+    assert.deepEqual(bashBlocks[0], ['npx herdr-nakama']);
+    assert.deepEqual(bashBlocks[1], [
+      'git clone https://github.com/cookieninja799/herdr-nakama.git',
+      'cd <your-repo>',
+      'npx <path-to-this-checkout>',
+    ]);
+  });
+
+  it('has no unpublished notice or placeholder clone URL', () => {
+    assert.doesNotMatch(rawReadme, /isn['’]t published|not published|not tested from npm|<public[-]url>/i);
+  });
+
+  it('pins the kit version in the npm example', () => {
+    const version = readFileSync(join(REPO_ROOT, 'VERSION'), 'utf8').trim();
+    assert.equal(step1.match(/`npx herdr-nakama@([^`]+)`/)?.[1], version);
   });
 
   it('quickstart says how to install and start Herdr before the install step', () => {
@@ -543,6 +555,5 @@ describe('README stranger quickstart (v1 356)', () => {
     assert.ok(warning > 0, 'Quickstart is missing the npx trust warning');
     assert.ok(localInstall > warning, 'trust warning must precede the first local install command');
     assert.ok(npmInstall > warning, 'trust warning must precede the npm install example');
-    assert.ok(localInstall < npmInstall, 'first local install command must precede the later npm example');
   });
 });
