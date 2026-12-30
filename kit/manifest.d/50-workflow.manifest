@@ -1,0 +1,7 @@
+# Workflow, handoff and vision docs
+docs/agents/workflow.md:docs/agents/workflow.md
+docs/agents/handoffs.md:docs/agents/handoffs.md
+docs/agents/vision-guide.md:docs/agents/vision-guide.md
+# Vision template: written only when the repo has no vision file yet.
+# Optional last field: unless=<path>|<path> skips the file if any path exists.
+templates/VISION.md:VISION.md:keep:unless=VISION.md|vision.md|docs/VISION.md|docs/vision.md

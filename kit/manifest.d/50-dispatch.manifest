@@ -1,0 +1,6 @@
+# dispatch: starts a nakama in a labeled Herdr pane (uses 10 staffing, 40 guardrail config, adapters; ships scripts/kit-paths.mjs, which land and the checks also use)
+scripts/dispatch-core.mjs:scripts/dispatch-core.mjs
+scripts/dispatch.mjs:scripts/dispatch.mjs
+docs/agents/dispatch.md:docs/agents/dispatch.md
+scripts/kit-paths.mjs:scripts/kit-paths.mjs
+scripts/relay-result.mjs:scripts/relay-result.mjs

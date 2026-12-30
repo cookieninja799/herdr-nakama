@@ -1,0 +1,11 @@
+# Adapter contract and Claude Code adapter
+docs/agents/adapter-contract.md:docs/agents/adapter-contract.md
+adapters/claude-code/adapter.json:docs/agents/adapters/claude-code/adapter.json
+adapters/claude-code/README.md:docs/agents/adapters/claude-code/README.md
+adapters/claude-code/settings.template.json:docs/agents/adapters/claude-code/settings.template.json
+adapters/claude-code/command-shape.mjs:scripts/adapters/claude-code/command-shape.mjs
+adapters/claude-code/command-shape-hook.mjs:scripts/adapters/claude-code/command-shape-hook.mjs
+adapters/claude-code/hook-help.txt:scripts/adapters/claude-code/hook-help.txt
+adapters/claude-code/statusline.mjs:scripts/adapters/claude-code/statusline.mjs
+adapters/claude-code/statusline-settings.json:scripts/adapters/claude-code/statusline-settings.json
+adapters/claude-code/compact-reminder.mjs:scripts/adapters/claude-code/compact-reminder.mjs

@@ -1,0 +1,44 @@
+
+  wt-01 worktree sandbox:read-only ~/projects/example-project-01   18k / 256k │ [Dashboard]
+
+
+     ❯ Do not use any tools. Reply with exactly this markdown and nothing else:  11:38 AM
+
+       ```python …
+
+
+     ◆ Thought for 0.4s
+
+     print("scout-code-marker")                                                  11:38 AM
+     ◇ python   [Copy]
+
+     DONE sniper scout: after-python
+
+     Worked for 9.0s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ╭───────────────────────────────────────────────────────────────────────────────────────╮
+  │ ❯                                                                                     │
+  ╰────────────────────────────────────────────────── Grok 4.7 (medium) · always-approve ─╯
+
+  Shift+Tab:mode  │  Ctrl+x:shortcuts                                             [unified]

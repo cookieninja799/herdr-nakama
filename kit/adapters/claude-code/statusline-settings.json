@@ -1,0 +1,8 @@
+{
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": { "auto-mode-setup": "off" },
+  "statusLine": {
+    "type": "command",
+    "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR; r=.; c=\"$(git rev-parse --git-common-dir 2>/dev/null)\" || c=; g=\"$(git rev-parse --git-dir 2>/dev/null)\" || g=; if [ -z \"$c\" ] || [ -z \"$g\" ]; then d=\"$(pwd -P)\"; while [ -n \"$d\" ] && [ ! -e \"$d/.git\" ]; do d=\"${d%/*}\"; done; [ ! -f \"$d/.git\" ] || exit 0; elif ! [ \"$g\" -ef \"$c\" ]; then r=\"$c/..\"; [ \"$r/.git\" -ef \"$c\" ] && [ \"$(git -C \"$r\" rev-parse --is-inside-work-tree)\" = true ] || exit 0; fi; f=\"$r/scripts/adapters/claude-code/statusline.mjs\"; [ -f \"$f\" ] || f=\"$r/kit/adapters/claude-code/statusline.mjs\"; [ ! -f \"$f\" ] || node \"$f\""
+  }
+}

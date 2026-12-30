@@ -1,0 +1,2 @@
+# Saves the text the captain approved when the navigator's sandbox cannot write the project.
+scripts/save-proposals.mjs:scripts/save-proposals.mjs

@@ -1,0 +1,7 @@
+# Staffing docs
+scripts/setup-crew.mjs:scripts/setup-crew.mjs
+../scripts/merge-settings.mjs:scripts/merge-settings.mjs
+docs/agents/staffing-guide.md:docs/agents/staffing-guide.md
+# Staffing loader and check
+scripts/staffing.mjs:scripts/staffing.mjs
+scripts/check-staffing.mjs:scripts/check-staffing.mjs

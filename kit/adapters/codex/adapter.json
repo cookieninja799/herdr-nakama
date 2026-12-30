@@ -1,0 +1,87 @@
+{
+  "harness": "codex",
+  "name": "Codex",
+  "suggestOrder": 2,
+  "wellTested": true,
+  "modelList": {"args": ["debug", "models"], "format": "json", "array": "models", "id": "slug", "where": {"visibility": "list"}},
+  "starter": {"provider": "openai", "builder": "gpt-6.3-astra", "reviewer": "gpt-6.2-sol", "dated": "2026-12-21"},
+  "firstRun": ["Codex may ask you to review hooks. Read them before you decide."],
+  "start": {
+    "command": "codex",
+    "args": ["--model", "{model}", "-c", "model_reasoning_effort=high", "--no-alt-screen", "{toolset}", "{prompt}"]
+  },
+  "effort": { "args": ["-c", "model_reasoning_effort={effort}"], "levels": ["low", "medium", "high", "xhigh", "max", "ultra"] },
+  "instructions": { "file": "AGENTS.md" },
+  "subagents": true,
+  "skillsDir": ".agents/skills",
+  "guard": "start-line",
+  "userRules": true,
+  "toolSetWarnings": {
+    "coordinate": "In a trusted project the absolute dispatch and land commands run outside the sandbox, including the landing check."
+  },
+  "coordinateScript": "codex/coordinate.mjs",
+  "toolSets": {
+    "coordinate": ["-a", "never"],
+    "build": ["-p", "{buildProfile}", "-c", "model_reasoning_effort=medium"],
+    "read-only": ["-c", "default_permissions=\"{permissionProfile}\"", "-c", "permissions.{permissionProfile}={extends=\":read-only\",filesystem={{claimFolder}=\"write\"}}", "-a", "never"],
+    "review": ["-c", "default_permissions=\"{permissionProfile}\"", "-c", "permissions.{permissionProfile}={extends=\":read-only\",filesystem={{claimFolder}=\"write\",{tempFolder}=\"write\"}}", "-a", "never"]
+  },
+  "buildProfile": {
+    "homeEnv": "CODEX_HOME",
+    "homeDir": ".codex",
+    "prefix": "nakama-build-",
+    "suffix": ".config.toml",
+    "header": ["default_permissions = \"nakama-build\"", "", "[permissions.nakama-build]", "extends = \":workspace\"", "", "[permissions.nakama-build.filesystem]"],
+    "writeEntry": "{path} = \"write\"",
+    "readEntry": "{path} = \"read\"",
+    "savedTables": [
+      { "table": "\\[projects\\.\"[^\"\\\\\\x00-\\x1f\\x7f\\ufffd]+\"\\]", "line": "(trust_level) = \"(?:un)?trusted\"" },
+      { "table": "\\[tui\\.model_availability_nux\\]", "line": "(?:\"([\\w.:/-]+)\"|([\\w-]+)) = (?:0|[1-9]\\d{0,8})" },
+      { "table": "\\[tui\\]", "line": "(screen_reader_detection_done) = (?:true|false)" }
+    ]
+  },
+  "wake": {
+    "herdrAgent": "codex",
+    "command": "codex",
+    "args": ["queue", "--thread", "{thread}", "--message", "{message}"],
+    "threadEnv": "CODEX_THREAD_ID",
+    "checkedVersion": "0.179.0"
+  },
+  "trust": [
+    {
+      "kind": "prompt",
+      "text": "Folder access",
+      "selection": "› 1. Trust and continue\n  2. Back to Agent Command Center",
+      "footer": "enter continue · esc back",
+      "alternateFooter": "enter continue · esc back · ^c quit",
+      "keys": "Enter",
+      "checkedVersion": "0.178.0"
+    },
+    {
+      "kind": "prompt",
+      "text": "Hooks need review",
+      "leaveManual": true,
+      "checkedVersion": "0.178.0"
+    }
+  ],
+  "passesEnv": true,
+  "herdrState": {
+    "checked": "2026-12-21",
+    "herdrVersion": "0.9.5",
+    "note": "One sampled turn on codex 0.178.0 (every 2 s, agent codex): idle at the first pre-turn sample (11:54:08), and the startup transition was not observed; idle at 11:54:15, two seconds after the prompt was sent at 11:54:13, and working at 11:54:17 (the exact transition time is unspecified); done at the end, and the outcome was right. The turn lasted 3 s, so only one working sample exists. Not exercised: a turn that stops blocked or waits on a decision, and a long turn; so whether done can hide a wait is unobserved."
+  },
+  "inputBox": {
+    "herdrAgent": "codex",
+    "boxLine": "^›",
+    "emptyLine": "^›\\s*$",
+    "checked": "2026-12-21",
+    "herdrVersion": "0.9.5",
+    "note": "Marker is › (U+203A). The empty box row reads '› Ask Codex to do anything', and that placeholder is dim (SGR 2 in the ansi read), so the relay drops it before emptyLine applies. A draft reads '› hello draft' in normal weight; the whole box band has a background colour in both states. Below the box row come an empty row, the footer row and a hint row (4 rows from the box row to the bottom). A plain message to an idle pane was submitted by one Enter; /status needed Enter twice (the first takes the slash-command popup entry). Wait test with the changedRowRegex pattern over 4 visible rows: it timed out at 4000 ms while the draft stood, and woke at once when the draft was cleared with ctrl+u, matched_line '› Ask Codex to do anything'. Not observed: the relay's behaviour on a busy Codex pane."
+  },
+  "providers": ["openai"],
+  "guardrails": [],
+  "settings": {
+    "template": "adapters/codex/hooks.template.json",
+    "target": ".codex/hooks.json"
+  }
+}

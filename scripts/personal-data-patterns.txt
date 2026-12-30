@@ -1,0 +1,34 @@
+# Generic personal-data patterns (one JavaScript regex per line, matched case-insensitively; comments start with #)
+
+# Email addresses (excluding RFC 2606 example.com / example.org / example.net placeholders; includes @localhost)
+[a-z0-9._%+-]+@(?!example\.(?:com|org|net)\b)(?:[a-z0-9.-]+\.[a-z]{2,}|localhost\b)
+
+# Home directory paths (Linux, macOS, Windows)
+/home/[a-z0-9._\x80-\uffff-]+
+/Users/[a-z0-9._\x80-\uffff-]+
+C:\\Users\\[a-z0-9._\x80-\uffff-]+
+
+# IPv4 addresses (underscores can separate an address from a file name)
+(?<![a-z0-9])(?:\d{1,3}\.){3}\d{1,3}(?![a-z0-9])
+
+# IPv6 review rule. Ambiguous text (including code and fingerprints) blocks too.
+# Rewrite a benign occurrence in the source and check the corrected revision.
+:{2}|(?:[a-f0-9]{1,4}:){6}[a-f0-9]
+
+# Private / local hostnames
+\b[a-z0-9-]+\.(?:local|lan|ts\.net)\b
+
+# Token names and common token prefixes
+\b[a-z][a-z0-9_]*_(?:token|secret|api_key)\b
+\b(?:ghp|gho|ghu|ghs|ghr|sk|xox[baprs])_[a-z0-9]{8,}\b
+
+# Provider token formats and private key headers. Each wants what follows its
+# prefix too, so prose that only names a prefix is not a finding.
+\bsk-(?:ant|proj)-[a-z0-9_-]{8,}
+\bgithub_pat_[a-z0-9_]{8,}
+\bglpat-[a-z0-9_-]{8,}
+\bnpm_[a-z0-9]{20,}\b
+\bAKIA[a-z0-9]{16}\b
+\bAIza[a-z0-9_-]{30,}
+\bxox[abeprs]-[a-z0-9-]{8,}
+-----BEGIN (?:[a-z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----

@@ -1,0 +1,66 @@
+     wt-01  ☕ 11:37 AM                                        󰍛 2.8/16G   0ms 
+
+  example-project-01   claude --model haiku --settings kit/adapters/claude-code/statuslin
+e-settings.json "$(cat /tmp/v148-check-49-scout/prompt-codeblock.txt)"
+ ▐▛███▛█   Claude Code v2.1.353
+▝▜██████▀  Haiku 5.5 with medium effort · Claude Any
+ ▝▝   ▝▝   ~/projects/example-project-01
+
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  DONE sniper scout: before-block
+
+  DONE sniper scout: inside-block
+
+  DONE sniper scout: after-block
+
+● DONE sniper scout: before-block
+
+  DONE sniper scout: inside-block
+
+  DONE sniper scout: after-block
+
+✻ Crunched for 2s · done 11:37 AM
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  print("scout-code-marker")
+
+  DONE sniper scout: after-python
+
+● print("scout-code-marker")
+
+  DONE sniper scout: after-python
+
+✻ Baked for 1s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly these five lines and nothing else. Do not omit
+  any backtick characters:
+  LINE1
+  DONE sniper scout: raw-inside
+  DONE sniper scout: after-raw
+
+● LINE1
+  DONE sniper scout: raw-inside
+  DONE sniper scout: after-raw
+
+✻ Crunched for 2s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  DONE sniper scout: real-before
+
+  DONE sniper scout: last-is-inside
+
+● DONE sniper scout: real-before
+
+  DONE sniper scout: last-is-inside
+
+✻ Worked for 0s · done 11:38 AM
+
+─────────────────────────────────────────────────────────────────────────────────────────────
+❯
+─────────────────────────────────────────────────────────────────────────────────────────────
+  51k / 1000k
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← 2 agents

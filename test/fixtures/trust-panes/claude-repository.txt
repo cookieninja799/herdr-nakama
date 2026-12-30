@@ -1,0 +1,13 @@
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Trust this repository?
+
+ <main>
+ Opened from <worktree>
+
+ Files here can run code without asking. Learn more: <documentation>
+
+ ❯ No, exit
+   Yes, I trust this repository
+
+ enter to confirm · esc to cancel

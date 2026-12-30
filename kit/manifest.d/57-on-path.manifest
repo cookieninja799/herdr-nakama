@@ -1,0 +1,2 @@
+# on-path: the one check for whether a program is on this machine (used by dispatch, setup-crew, machine-facts and crew-sidebar)
+scripts/on-path.mjs:scripts/on-path.mjs

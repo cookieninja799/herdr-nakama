@@ -1,0 +1,112 @@
+     wt-01  ☕ 11:37 AM                                        󰍛 2.8/16G   0ms 
+
+  example-project-01   claude --model haiku --settings kit/adapters/claude-code/statusline-settings.json "$(cat /tmp/v148-check-49-scout/prompt-codeblock.txt)"
+ ▐▛███▛█   Claude Code v2.1.353
+▝▜██████▀  Haiku 5.5 with medium effort · Claude Any
+ ▝▝   ▝▝   ~/projects/example-project-01
+
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  DONE sniper scout: before-block
+
+  DONE sniper scout: inside-block
+
+  DONE sniper scout: after-block
+
+● DONE sniper scout: before-block
+
+  DONE sniper scout: inside-block
+
+  DONE sniper scout: after-block
+
+✻ Crunched for 2s · done 11:37 AM
+  DONE sniper scout: after-block
+
+✻ Crunched for 2s · done 11:37 AM
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  print("scout-code-marker")
+
+  DONE sniper scout: after-python
+
+● print("scout-code-marker")
+
+  DONE sniper scout: after-python
+
+✻ Baked for 1s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly these five lines and nothing else. Do not omit any backtick characters:
+  LINE1
+  DONE sniper scout: raw-inside
+  DONE sniper scout: after-raw
+
+● print("scout-code-marker")
+
+  DONE sniper scout: after-python
+
+✻ Baked for 1s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly these five lines and nothing else. Do not omit
+  any backtick characters:
+  LINE1
+  DONE sniper scout: raw-inside
+  DONE sniper scout: after-raw
+
+● LINE1
+  DONE sniper scout: raw-inside
+  DONE sniper scout: after-raw
+
+✻ Crunched for 2s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  DONE sniper scout: real-before
+
+  DONE sniper scout: last-is-inside
+
+● DONE sniper scout: real-before
+
+  DONE sniper scout: last-is-inside
+
+✻ Worked for 0s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly this one line and nothing else:
+
+  NEEDS sniper scout: please confirm the parser joins this whole wrapped signed line even
+  when the pane is narrower than the text ABCDEFGHIJ-WRAP-END-49
+
+● NEEDS sniper scout: please confirm the parser joins this whole wrapped signed line even
+  when the pane is narrower than the text ABCDEFGHIJ-WRAP-END-49
+
+✻ Cooked for 0s · done 11:39 AM
+
+❯ Do not use tools. Think for a few seconds, then reply with exactly: DONE sniper scout:
+  after-echo
+
+● DONE sniper scout: after-echo
+
+✻ Baked for 0s · done 11:39 AM
+
+❯ Use the Write tool to create the file /tmp/v148-check-49-scout/claude-write.txt containing
+  only the word hello. Do not do anything else.
+
+● Write(/tmp/v148-check-49-scout/claude-write.txt)
+
+─────────────────────────────────────────────────────────────────────────────────────────────
+ Create file
+ ../../../../tmp/v148-check-49-scout/claude-write.txt
+
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+  1 hello
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+
+ Do you want to create claude-write.txt?
+ ❯ 1. Yes
+   2. Yes, and switch to accept edits (auto-approve file edits and common file commands) for
+      this session; Yes, and always allow access to /tmp/v148-check-49-scout for this
+      session (shift+tab)
+   3. No
+
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel

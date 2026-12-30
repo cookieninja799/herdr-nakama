@@ -1,0 +1,21 @@
+
+  wt-01 worktree sandbox:workspace ~/projects/example-project-01    22k / 256k │ [Dashboard]
+
+
+     ❯ Do not use any tools. Reply with exactly this markdown and nothing else:   12:02 PM
+
+       ```python …
+
+
+     ◆ Thought for 0.3s
+
+     print("hello-49")                                                            12:02 PM
+     ◇ python   [Copy]
+
+     DONE sniper t49: after-python
+                                               ▼
+  ╭────────────────────────────────────────────────────────────────────────────────────────╮
+  │ ❯                                                                                      │
+  ╰─────────────────────────────────────────────────── Grok 4.7 (medium) · always-approve ─╯
+
+  Shift+Tab:mode  │  Ctrl+x:shortcuts                                              [unified]

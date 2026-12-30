@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^compact$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "case \"${NAKAMA_ROLE-navigator}\" in navigator|helmsman) ;; *) exit 0;; esac; unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR; c=\"$(git rev-parse --git-common-dir 2>/dev/null)\"; g=\"$(git rev-parse --git-dir 2>/dev/null)\"; if [ \"$g\" -ef \"$c\" ]; then r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; else r=\"$c/..\"; [ \"$r/.git\" -ef \"$c\" ] || exit 0; fi; [ -n \"$r\" ] || exit 0; f=\"$r/scripts/adapters/claude-code/compact-reminder.mjs\"; [ -f \"$f\" ] || f=\"$r/kit/adapters/claude-code/compact-reminder.mjs\"; [ -f \"$f\" ] && node \"$f\" 2>/dev/null; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

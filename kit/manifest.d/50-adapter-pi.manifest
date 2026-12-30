@@ -1,0 +1,5 @@
+# pi adapter
+adapters/pi/adapter.json:docs/agents/adapters/pi/adapter.json
+adapters/pi/README.md:docs/agents/adapters/pi/README.md
+adapters/pi/coordinate-guard.ts:docs/agents/adapters/pi/coordinate-guard.ts
+adapters/pi/clone-trust.ts:docs/agents/adapters/pi/clone-trust.ts

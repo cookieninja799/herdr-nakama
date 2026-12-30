@@ -1,0 +1,2 @@
+# Machine facts: the read-only command that prints what this machine offers
+scripts/machine-facts.mjs:scripts/machine-facts.mjs

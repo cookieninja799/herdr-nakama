@@ -1,0 +1,2 @@
+# The one check of the plans_dir setting: land and kit-self-check
+scripts/plans-dir.mjs:scripts/plans-dir.mjs

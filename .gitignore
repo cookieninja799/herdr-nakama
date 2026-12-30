@@ -1,0 +1,13 @@
+# Personal notes, vision drafts and handoffs: never commit
+private
+.personal-data-local.txt
+
+# Matt Pocock's skills: restored from skills-lock.json with `npx skills install`
+.agents/skills
+.claude/skills
+
+# Agent worktrees
+.claude/worktrees
+
+# Per-machine Claude Code settings (local hooks, paths)
+.claude/*.local.json

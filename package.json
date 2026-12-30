@@ -1,0 +1,28 @@
+{
+  "name": "herdr-nakama",
+  "version": "0.1.0",
+  "description": "Run a crew of AI coding agents on one project, inside Herdr. One agent builds each small ticket, another reviews it before it lands. Mix Claude Code, Codex and models from different companies. Experimental.",
+  "keywords": ["ai-agents", "coding-agents", "multi-agent", "agent-orchestration", "claude-code", "codex", "herdr", "developer-tools", "cli"],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "bin": {
+    "herdr-nakama": "bin/herdr-nakama.mjs"
+  },
+  "files": [
+    "bin",
+    "kit",
+    "scripts/adapter.mjs",
+    "scripts/install-adapters.mjs",
+    "scripts/merge-instructions.mjs",
+    "scripts/merge-settings.mjs",
+    "install.sh",
+    "VERSION"
+  ],
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "hooks:install": "o=kit/scripts/hooks; if [ \"$(git config --local --get core.hooksPath; printf x)\" != \"$(printf '%s\\nx' \"$o\")\" ] && v=\"$(git config --get core.hooksPath)\"; then echo \"hooks:install: core.hooksPath is already $v; left as is\" >&2; exit 0; fi; c=\"$(git rev-parse --git-common-dir)\"; if [ \"$(git rev-parse --git-dir)\" -ef \"$c\" ]; then m=\"$(git rev-parse --show-toplevel)\"; elif [ \"$c/../.git\" -ef \"$c\" ] && [ \"$(git -C \"$c/..\" rev-parse --is-inside-work-tree)\" = true ]; then m=\"$(cd \"$c/..\" && pwd -P)\"; else echo \"hooks:install: cannot find the main checkout; run this in it\" >&2; exit 1; fi; h=\"$m/kit/scripts/hooks\"; if [ -x \"$h/pre-commit\" ] && grep -q 'nakama-hook: config-from-main' \"$h/pre-commit.mjs\"; then git config --local core.hooksPath \"$h\"; else echo \"hooks:install: the main checkout's kit pre-commit is missing or older; update the main checkout first\" >&2; exit 1; fi"
+  }
+}

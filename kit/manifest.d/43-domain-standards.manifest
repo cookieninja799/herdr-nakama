@@ -1,0 +1,4 @@
+# Domain and standards stubs, and the standards-sources helper
+docs/agents/domain.md:docs/agents/domain.md:keep
+docs/agents/standards.md:docs/agents/standards.md:keep
+scripts/standards-sources.mjs:scripts/standards-sources.mjs

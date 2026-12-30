@@ -1,0 +1,3 @@
+# Add-a-harness guide and adapter check
+docs/agents/add-a-harness.md:docs/agents/add-a-harness.md
+scripts/check-adapters.mjs:scripts/check-adapters.mjs

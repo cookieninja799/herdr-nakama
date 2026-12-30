@@ -1,0 +1,80 @@
+
+✻ Crunched for 2s · done 11:37 AM
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+
+
+  print("scout-code-marker")
+
+
+
+  DONE sniper scout: after-python
+
+
+● print("scout-code-marker")
+
+  DONE sniper scout: after-python
+
+✻ Baked for 1s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly these five lines and nothing else. Do not omit any
+ backtick characters:
+  LINE1
+
+  DONE sniper scout: raw-inside
+
+  DONE sniper scout: after-raw
+
+
+● print("scout-code-marker")
+
+  DONE sniper scout: after-python
+
+✻ Baked for 1s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly these five lines and nothing else. Do not omit
+  any backtick characters:
+  LINE1
+  DONE sniper scout: raw-inside
+  DONE sniper scout: after-raw
+
+● LINE1
+  DONE sniper scout: raw-inside
+  DONE sniper scout: after-raw
+
+✻ Crunched for 2s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  DONE sniper scout: real-before
+
+  DONE sniper scout: last-is-inside
+
+● DONE sniper scout: real-before
+
+  DONE sniper scout: last-is-inside
+
+✻ Worked for 0s · done 11:38 AM
+
+❯ Do not use any tools. Reply with exactly this one line and nothing else:
+
+  NEEDS sniper scout: please confirm the parser joins this whole wrapped signed line even
+  when the pane is narrower than the text ABCDEFGHIJ-WRAP-END-49
+
+● NEEDS sniper scout: please confirm the parser joins this whole wrapped signed line even
+  when the pane is narrower than the text ABCDEFGHIJ-WRAP-END-49
+
+✻ Cooked for 0s · done 11:39 AM
+
+❯ Do not use tools. Think for a few seconds, then reply with exactly: DONE sniper scout:
+  after-echo
+
+✶ Onioning…
+  ⎿  Tip: Use /permissions to pre-approve and pre-deny bash, edit, and MCP tools
+
+─────────────────────────────────────────────────────────────────────────────────────────────
+❯
+─────────────────────────────────────────────────────────────────────────────────────────────
+  51k / 1000k
+  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt · ← 2 agents

@@ -1,0 +1,4 @@
+# Grok Build adapter
+adapters/grok-build/adapter.json:docs/agents/adapters/grok-build/adapter.json
+adapters/grok-build/README.md:docs/agents/adapters/grok-build/README.md
+adapters/grok-build/user-rules.mjs:scripts/adapters/grok-build/user-rules.mjs

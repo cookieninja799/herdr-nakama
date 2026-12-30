@@ -1,0 +1,19 @@
+     wt-02  ☕ 5:21 PM                                                                   󰍛 1.8/16G   0ms 
+
+  example-project-02   claude --model haiku --settings kit/adapters/claude-code/statusline-settings.json
+ ▐▛███▛█   Claude Code v2.1.353
+▝▜██████▀  Haiku 5.5 with medium effort · Claude Any
+ ▝▝   ▝▝   ~/projects/example-project-02
+
+
+❯ Do not use any tools. Reply with exactly this one line and nothing else: DONE sniper v15153s: ellipsis-end…
+
+● DONE sniper v15153s: ellipsis-end…
+
+✻ Baked for 1s · done 5:21 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  50k / 1000k
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← 2 agents

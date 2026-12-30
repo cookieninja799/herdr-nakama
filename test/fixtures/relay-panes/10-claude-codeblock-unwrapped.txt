@@ -1,0 +1,29 @@
+     wt-01  ☕ 11:37 AM                                        󰍛 2.8/16G   0ms 
+
+  example-project-01   claude --model haiku --settings kit/adapters/claude-code/statusline-settings.json "$(cat /tmp/v148-check-49-scout/prompt-codeblock.txt)"
+ ▐▛███▛█   Claude Code v2.1.353
+▝▜██████▀  Haiku 5.5 with medium effort · Claude Any
+ ▝▝   ▝▝   ~/projects/example-project-01
+
+
+❯ Do not use any tools. Reply with exactly this markdown and nothing else:
+
+  DONE sniper scout: before-block
+
+  DONE sniper scout: inside-block
+
+  DONE sniper scout: after-block
+
+● DONE sniper scout: before-block
+
+  DONE sniper scout: inside-block
+
+  DONE sniper scout: after-block
+
+✻ Crunched for 2s · done 11:37 AM
+
+─────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+─────────────────────────────────────────────────────────────────────────────────────────────
+  40k / 1000k
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← 2 agents

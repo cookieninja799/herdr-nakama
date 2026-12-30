@@ -1,0 +1,20 @@
+
+  wt-01 worktree sandbox:workspace ~/projects/example-project-01   22k / 256k │ [Dashboard]
+
+
+     ❯ Do not use any tools. Reply with exactly this markdown and nothing else:  12:54 PM
+
+       DONE sniper t49w: before-block …
+
+
+
+     DONE sniper t49w: after-block
+
+     Worked for 2.3s
+
+
+  ╭───────────────────────────────────────────────────────────────────────────────────────╮
+  │ ❯                                                                                     │
+  ╰────────────────────────────────────────────────── Grok 4.7 (medium) · always-approve ─╯
+
+  Shift+Tab:mode  │  Ctrl+x:shortcuts                                             [unified]

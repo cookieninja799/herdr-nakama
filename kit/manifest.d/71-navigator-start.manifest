@@ -1,0 +1,4 @@
+# The first-session skill ships beside the installed kit skills. kit/skills/ itself
+# is copied to the skill folders by install.sh itself, not by a manifest; this manifest
+# copies the source into the repo's docs, as the manifest-d test expects.
+skills/navigator-start/SKILL.md:docs/agents/skills/navigator-start/SKILL.md

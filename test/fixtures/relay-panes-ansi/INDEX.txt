@@ -1,0 +1,18 @@
+ANSI pane captures for tickets 49 and 53. Each .ansi.txt read has a matching .note where listed.
+
+10-claude-codeblock-{recent,unwrapped}.ansi.txt — claude ANSI; inside-block rows carry a different payload style
+10-grok-codeblock-{recent,unwrapped}.ansi.txt — grok ANSI; code rows use a different background
+12-claude-python-{recent,unwrapped}.ansi.txt — claude ANSI python block then signed line
+12-grok-python-{recent,unwrapped}.ansi.txt — grok ANSI python block then signed line
+13-claude-rawfence-{recent,unwrapped}.ansi.txt — claude ANSI raw-fence prompt; pane stripped backticks
+14-claude-inside-last-{recent,unwrapped}.ansi.txt — claude ANSI last signed line inside rendered block
+14-grok-inside-last-{recent,unwrapped}.ansi.txt — grok ANSI last signed line inside rendered block
+30-grok-fold-marker.ansi.txt — grok ANSI live read; signed line sits above a fold-marker row
+40-claude-live-lavender-bullet.ansi.txt — claude ANSI live read: the signed bullet row is painted like the code rows (expected: after-block)
+60-claude-ellipsis-{recent,unwrapped}.ansi.txt — claude ANSI real signed line ending in an ellipsis
+60-grok-ellipsis-{recent,unwrapped}.ansi.txt — grok ANSI real signed line ending in an ellipsis
+61-claude-signed-then-dialog-{recent,unwrapped}.ansi.txt — claude ANSI signed line then Write dialog
+62-claude-echo-working-unwrapped.ansi.txt — claude ANSI read while working; wrap-echo continuation looks signed
+63-grok-short-fold-unwrapped.ansi.txt — short pane fold; unfocused ANSI recent-unwrapped still shows the later signed line
+63-grok-short-fold-unwrapped-focused.ansi.txt — short pane fold; focused ANSI recent-unwrapped; later signed line folded out
+63-grok-short-fold-recent-focused.ansi.txt — short pane fold; focused ANSI recent; later signed line folded out

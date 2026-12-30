@@ -1,0 +1,3 @@
+# crew-status: an agent writes one claim about its own state, bound to its call (claims.mjs is the pure builder and parser the reconciler reuses)
+scripts/claims.mjs:scripts/claims.mjs
+scripts/crew-status.mjs:scripts/crew-status.mjs

@@ -1,0 +1,37 @@
+
+  wt-02 worktree sandbox:read… 22k / 256k │ [Dashboard]
+
+     Hooks loaded with 1 error. See /hooks or grok
+     inspect.
+
+
+     ❯ Do not use any tools. Reply with       5:21 PM
+       exactly this one line and nothing
+       else: DONE sniper v15153s: ellipsis-
+       end…
+
+
+     ◆ Thought for 0.3s
+
+     DONE sniper v15153s: ellipsis-end…       5:21 PM
+
+     Worked for 2.0s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ╭───────────────────────────────────────────────────╮
+  │ ❯                                                 │
+  ╰────────────── Grok 4.7 (medium) · always-approve ─╯
+
+  Shift+Tab:mode  │  Ctrl+x:shortcuts         [unified]

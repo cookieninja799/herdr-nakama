@@ -1,0 +1,7 @@
+# Codex adapter
+adapters/codex/adapter.json:docs/agents/adapters/codex/adapter.json
+adapters/codex/README.md:docs/agents/adapters/codex/README.md
+adapters/codex/user-rules.mjs:scripts/adapters/codex/user-rules.mjs
+adapters/codex/coordinate.mjs:docs/agents/adapters/codex/coordinate.mjs
+adapters/codex/hooks.template.json:docs/agents/adapters/codex/hooks.template.json
+# The Codex hook runs the Claude Code adapter's reminder script; that manifest installs it.

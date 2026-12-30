@@ -1,0 +1,5 @@
+# Antigravity (agy) adapter
+adapters/agy/adapter.json:docs/agents/adapters/agy/adapter.json
+adapters/agy/README.md:docs/agents/adapters/agy/README.md
+adapters/agy/reviewer-settings.json:docs/agents/adapters/agy/reviewer-settings.json
+adapters/agy/user-rules.mjs:scripts/adapters/agy/user-rules.mjs

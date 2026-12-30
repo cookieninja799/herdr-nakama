@@ -1,0 +1,1 @@
+grok-build grok-4.7-medium: signed line then rendered code block whose last line is signed; pane wZ:p17; herdr pane read --source recent AND recent-unwrapped --format ansi --lines 2000

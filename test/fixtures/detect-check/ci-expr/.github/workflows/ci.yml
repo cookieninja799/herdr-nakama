@@ -1,0 +1,15 @@
+name: ci
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm test -- --shard=${{ matrix.shard }}
+      - run: |
+          npm test -- \
+            --shard=${{ matrix.shard }}
+          make test
+      - run: >
+          npm test --
+          --shard=${{ matrix.shard }}
+      - run: make check

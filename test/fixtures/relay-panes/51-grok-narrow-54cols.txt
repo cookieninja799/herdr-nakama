@@ -1,0 +1,23 @@
+
+  wt-01 worktree sandbox… 23k / 256k │ [Dashboard]
+
+
+     ❯ Do not use any tools. Reply      12:55 PM
+       with exactly this markdown and
+       nothing else: …
+
+
+     NEEDS sniper t49w: please confirm  12:55 PM
+     the parser joins this whole
+     wrapped signed line even when the
+     pane is narrower than the text
+     ABCDEFGHIJ-WRAP-END-49W
+
+     Worked for 1.8s
+
+
+  ╭──────────────────────────────────────────────╮
+  │ ❯                                            │
+  ╰───────── Grok 4.7 (medium) · always-approve ─╯
+
+  Shift+Tab:mode  │  Ctrl+x:shortcuts    [unified]

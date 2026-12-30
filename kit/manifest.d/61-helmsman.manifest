@@ -1,0 +1,4 @@
+# Helmsman card.
+docs/agents/roles/helmsman.md:docs/agents/roles/helmsman.md
+# Wave brief template: the navigator or the captain fills it in per wave
+templates/wave-brief.md:docs/agents/roles/briefs/wave-helmsman.md

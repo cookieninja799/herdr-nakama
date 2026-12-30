@@ -1,0 +1,71 @@
+{
+  "$comment": "Which harness and model fill each role, and who may call whom. Several rows per role; the 'when' note says when to use each. 'provider' is the model's maker, not the app running it. Rungs: trial, supervised, standard, trusted (see staffing-guide.md). Swordsman rows list the shipwright providers they may review; their own provider is accepted with a warning when the model differs from the builder's. 'calls' is the call table: a directed graph with no cycles except the archaeologist's one self-edge; nobody calls the navigator and only the navigator calls the helmsman. Check with: node scripts/check-staffing.mjs",
+  "roles": {
+    "navigator": [
+      { "harness": "claude-code", "model": "opus", "provider": "anthropic", "rung": "trusted", "when": "default: plots the route, briefs the crew, tracks tickets to done" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "a lighter, cheaper navigator than the Opus row" },
+      { "harness": "codex", "model": "gpt-6.3-astra", "provider": "openai", "rung": "trial", "warn": "paid model from OpenAI, not free", "when": "navigator for a crew without Claude; when Astra stalls or is at capacity, hand off early, not to a second Codex model" }
+    ],
+    "helmsman": [
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "default: runs a wave of tickets (dispatch, merge, ticket status)" }
+    ],
+    "shipwright": [
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "supervised", "when": "default for well-specified tickets; a builder from a provider other than the navigator's" },
+      { "harness": "agy", "model": "gemini-helium-medium", "provider": "google", "rung": "standard", "warn": "paid model from Google, not free", "when": "everyday agy row for mid-tier tickets, at medium effort; another role may have to commit where git writes are blocked in a worktree" },
+      { "harness": "agy", "model": "gemini-4-neon-medium", "provider": "google", "rung": "standard", "warn": "paid model from Google, not free", "when": "large (top-tier size) tickets only" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "tickets that need more judgment" },
+      { "harness": "pi", "model": "qwen4:35b-a3b", "provider": "local", "backend": "ollama", "lane": "local-builder", "maxConcurrent": 1, "rung": "trial", "when": "free builder on a local model for narrow, well-specified tickets; always needs a paid swordsman before landing" },
+      { "harness": "codex", "model": "gpt-6.3-astra", "provider": "openai", "rung": "standard", "warn": "paid model from OpenAI, not free; medium effort set by its build tool set", "when": "linked-worktree build with the nakama-build profile configured for this worktree, targeting medium effort" },
+      { "harness": "claude-code", "model": "opus", "provider": "anthropic", "rung": "standard", "warn": "the most expensive Claude row; hard tickets only", "when": "hard, well-specified tickets" },
+      { "harness": "codex", "model": "gpt-6.2-sol", "provider": "openai", "rung": "supervised", "warn": "paid model from OpenAI, not free; the build tool set pins medium effort, so high effort is not available on this row", "when": "cheaper bulk builder in a linked worktree with the nakama-build profile" },
+      { "harness": "agy", "model": "gemini-helium-high", "provider": "google", "rung": "standard", "warn": "paid model from Google, not free", "when": "For builds and reviews at high effort. Helium at this effort is not yet proven on our tickets." }
+    ],
+    "sniper": [
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "trial", "when": "default: tests a shipwright's branch against the running app; a tester from a provider other than the navigator's" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "tests that need more judgment" },
+      { "harness": "codex", "model": "gpt-6.3-astra", "provider": "openai", "rung": "supervised", "warn": "paid model from OpenAI, not free; medium effort set by its build tool set", "when": "terminal-heavy tests of a shipwright branch; the codex sandbox needs the nakama-build profile" },
+      { "harness": "agy", "model": "gemini-4-neon-medium", "provider": "google", "rung": "trial", "warn": "paid model from Google, not free", "when": "large (top-tier size) tickets only; while at trial, replays of merged tickets only; pane approval prompts for off-list shell commands can slow a tester" }
+    ],
+    "swordsman": [
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "reviews": ["xai", "local", "google", "openai"], "when": "reviews Grok and local builds; two-axis review, standards and spec" },
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "supervised", "reviews": ["anthropic", "local", "openai"], "when": "reviews Claude, OpenAI and local builds" },
+      { "harness": "agy", "model": "gemini-helium-medium", "provider": "google", "rung": "standard", "reviews": ["local", "anthropic", "xai", "openai"], "warn": "paid model from Google, not free; watch what it flags before trusting it", "when": "everyday agy row for mid-tier tickets; extra review from another provider at medium effort" },
+      { "harness": "agy", "model": "gemini-4-neon-medium", "provider": "google", "rung": "standard", "reviews": ["local", "anthropic", "xai", "openai"], "warn": "paid model from Google, not free; watch what it flags before trusting it", "when": "second opinion from another provider on large, top-tier-size work" },
+      { "harness": "codex", "model": "gpt-6.2-sol", "provider": "openai", "rung": "supervised", "reviews": ["anthropic", "xai", "local"], "warn": "paid model from OpenAI, not free; watch what it flags before trusting it", "when": "reviewer from a fourth provider, at high effort; reviews Claude, Grok and local builds" },
+      { "harness": "claude-code", "model": "opus", "provider": "anthropic", "rung": "standard", "reviews": ["xai", "local", "google", "openai"],"when": "same-provider fallback for Sonnet when no other provider is available" },
+      { "harness": "codex", "model": "gpt-6.3-astra", "provider": "openai", "rung": "supervised", "reviews": ["anthropic", "xai", "local"],"warn": "paid model from OpenAI, not free; slower and wordier than Sol", "when": "high-recall review at high effort; same provider as Sol, so use one or the other for a given review" },
+      { "harness": "agy", "model": "gemini-helium-high", "provider": "google", "rung": "standard", "reviews": ["local", "anthropic", "xai", "openai"], "warn": "paid model from Google, not free; watch what it flags before trusting it", "when": "For builds and reviews at high effort. Helium at this effort is not yet proven on our tickets." }
+    ],
+    "musician": [
+      { "harness": "claude-code", "model": "haiku", "provider": "anthropic", "rung": "supervised", "when": "default: keeps the handoff, retro notes and wiki; no code changes" },
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "trial", "when": "record keeping when Claude usage runs low; check that usage is left before starting" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "keeps the handoff and retro notes when a stronger model than Haiku is wanted; no code changes" },
+      { "harness": "codex", "model": "gpt-6.2-sol", "provider": "openai", "rung": "trial", "warn": "paid model from OpenAI, not free", "when": "record keeping when Claude usage runs low; no code changes" }
+    ],
+    "doctor": [
+      { "harness": "claude-code", "model": "opus", "provider": "anthropic", "effort": "xhigh", "rung": "standard", "when": "bugs that resist a first look" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "effort": "xhigh", "rung": "standard", "when": "bugs that need a repro script but not the strongest model" },
+      { "harness": "codex", "model": "gpt-6.3-astra", "provider": "openai", "effort": "high", "rung": "supervised", "warn": "paid model from OpenAI, not free; needs the nakama-build profile in a linked worktree", "when": "a second failed review of a Codex build, one effort step above the builder, or a different model from the Claude rows" }
+    ],
+    "cook": [
+      { "harness": "claude-code", "model": "haiku", "provider": "anthropic", "rung": "supervised", "when": "dev environment, logs, data sources and context" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "dev environment, logs, data sources and context when a stronger model than Haiku is wanted" }
+    ],
+    "archaeologist": [
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "reads primary sources and reports back with citations" },
+      { "harness": "claude-code", "model": "haiku", "provider": "anthropic", "rung": "supervised", "when": "cheap lookups and summaries; double-check its claims against the sources" },
+      { "harness": "codex", "model": "gpt-6.2-sol", "provider": "openai", "rung": "trial", "warn": "paid model from OpenAI, not free", "when": "read-only source reading under the codex read-only tool set" }
+    ]
+  },
+  "calls": {
+    "navigator": ["helmsman", "shipwright", "sniper", "swordsman", "musician", "doctor", "archaeologist", "cook"],
+    "helmsman": ["shipwright", "sniper", "swordsman", "musician", "doctor", "archaeologist", "cook"],
+    "shipwright": ["sniper", "doctor", "archaeologist", "cook"],
+    "sniper": ["doctor", "archaeologist", "cook"],
+    "swordsman": ["doctor", "archaeologist"],
+    "musician": ["archaeologist", "cook"],
+    "doctor": [],
+    "cook": [],
+    "archaeologist": ["archaeologist"]
+  }
+}

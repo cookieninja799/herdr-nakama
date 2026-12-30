@@ -1,0 +1,49 @@
+{
+  "$comment": "Test fixture: a staffing file whose rows follow the staffing spec, for the row-shape checks in staffing-loader.test.mjs. The shipped kit/docs/agents/staffing.json is data and is held to rules only, so editing it needs no test edit.",
+  "roles": {
+    "navigator": [
+      { "harness": "claude-code", "model": "opus", "provider": "anthropic", "rung": "trusted", "when": "default: plots the route, briefs the crew, tracks tickets to done" }
+    ],
+    "helmsman": [
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "default: runs a wave of tickets (dispatch, merge, ticket status); promote after a good first wave" }
+    ],
+    "shipwright": [
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "trial", "when": "default for well-specified tickets; suits small steps with a clear end point" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "tickets that need more judgment, or when the first row fails" },
+      { "harness": "pi", "model": "qwen4:35b-a3b", "provider": "local", "backend": "ollama", "lane": "local-builder", "maxConcurrent": 1, "rung": "trial", "when": "free builder on a local model for narrow, well-specified tickets; always needs a paid swordsman before landing" }
+    ],
+    "sniper": [
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "trial", "when": "default: tests a shipwright's branch against the running app; suits small steps with a clear end point" },
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "tests that need more judgment, or when the first row fails" }
+    ],
+    "swordsman": [
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "reviews": ["xai", "local"], "when": "reviews Grok and local builds; two-axis review, standards and spec" },
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "supervised", "reviews": ["anthropic", "local"], "when": "reviews Claude builds and local builds" },
+      { "harness": "agy", "model": "gemini-4-neon-high", "provider": "google", "rung": "trial", "reviews": ["local", "anthropic", "xai"], "warn": "an outside opinion that needs a second reader; trial row, watch what it flags before trusting it", "when": "second paid opinion from another provider; reviews local, Claude and Grok builds" }
+    ],
+    "musician": [
+      { "harness": "claude-code", "model": "haiku", "provider": "anthropic", "rung": "supervised", "when": "default: keeps the handoff, retro notes and wiki; no code changes" },
+      { "harness": "grok-build", "model": "grok-4.7-medium", "provider": "xai", "rung": "trial", "when": "record keeping when the first row is busy" }
+    ],
+    "doctor": [
+      { "harness": "claude-code", "model": "opus", "provider": "anthropic", "rung": "standard", "when": "bugs that resist a first look" }
+    ],
+    "cook": [
+      { "harness": "claude-code", "model": "haiku", "provider": "anthropic", "rung": "supervised", "when": "dev environment, logs, data sources and context" }
+    ],
+    "archaeologist": [
+      { "harness": "claude-code", "model": "sonnet", "provider": "anthropic", "rung": "standard", "when": "reads primary sources and reports back with citations" }
+    ]
+  },
+  "calls": {
+    "navigator": ["helmsman", "shipwright", "sniper", "swordsman", "musician", "doctor", "archaeologist", "cook"],
+    "helmsman": ["shipwright", "sniper", "swordsman", "musician", "doctor", "archaeologist", "cook"],
+    "shipwright": ["sniper", "doctor", "archaeologist", "cook"],
+    "sniper": ["doctor", "archaeologist", "cook"],
+    "swordsman": ["doctor", "archaeologist"],
+    "musician": ["archaeologist", "cook"],
+    "doctor": [],
+    "cook": [],
+    "archaeologist": ["archaeologist"]
+  }
+}

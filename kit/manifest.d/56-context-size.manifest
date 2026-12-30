@@ -1,0 +1,3 @@
+scripts/context-size.mjs:scripts/context-size.mjs
+adapters/claude-code/context-size.mjs:scripts/adapters/claude-code/context-size.mjs
+adapters/codex/context-size.mjs:scripts/adapters/codex/context-size.mjs

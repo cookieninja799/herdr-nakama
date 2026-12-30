@@ -1,0 +1,2 @@
+# crew-sidebar: prints the suggested [ui.sidebar.agents] sidebar rows for the board's lanes, after checking the installed Herdr version (uses the reconciler's LANES from 53 for the lane names)
+scripts/crew-sidebar.mjs:scripts/crew-sidebar.mjs

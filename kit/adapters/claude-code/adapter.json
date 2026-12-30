@@ -1,0 +1,63 @@
+{
+  "harness": "claude-code",
+  "name": "Claude Code",
+  "suggestOrder": 1,
+  "wellTested": true,
+  "firstRun": ["Claude Code may ask before the kit's node scripts and git commands, and before it saves a file. The kit sets no permission mode; in manual mode, expect these boxes."],
+  "starter": {"provider": "anthropic", "builder": "sonnet", "reviewer": "opus", "dated": "2026-12-21"},
+  "start": {
+    "command": "claude",
+    "args": ["--model", "{model}", "{toolset}", "--settings", "{adapterDir}/claude-code/statusline-settings.json", "{prompt}"]
+  },
+  "effort": { "args": ["--effort", "{effort}"], "levels": ["low", "medium", "high", "xhigh", "max"], "env": "CLAUDE_CODE_EFFORT_LEVEL" },
+  "instructions": { "file": "CLAUDE.md", "pointsTo": "AGENTS.md" },
+  "subagents": true,
+  "skillsDir": ".claude/skills",
+  "guard": "hooks",
+  "toolSets": {
+    "read-only": ["--add-dir", "{claimFolder}", "--disallowedTools", "Edit", "Write", "NotebookEdit", "Workflow", "ScheduleWakeup", "AskUserQuestion", "ListAgents", "ReportFindings", "Artifact", "ArtifactComments", "ArtifactData", "ArtifactCheck", "mcp__*"],
+    "review": ["--add-dir", "{claimFolder}", "--disallowedTools", "Edit", "Write", "NotebookEdit", "Workflow", "ScheduleWakeup", "AskUserQuestion", "ListAgents", "ReportFindings", "Artifact", "ArtifactComments", "ArtifactData", "ArtifactCheck", "mcp__*"],
+    "build": [],
+    "coordinate": []
+  },
+  "trust": [
+    {
+      "kind": "prompt",
+      "text": "❯ No, exit\n   Yes, I trust this folder",
+      "alternateText": "❯ No, exit\n   Yes, I trust this repository",
+      "footer": "enter to confirm · esc to cancel",
+      "keys": "Down Enter",
+      "checkedVersion": "2.1.354"
+    },
+    {
+      "kind": "prompt",
+      "text": "Allow external CLAUDE.md file imports?",
+      "leaveManual": true,
+      "checkedVersion": "2.1.357"
+    }
+  ],
+  "providers": ["anthropic"],
+  "passesEnv": true,
+  "herdrState": {
+    "checked": "2026-12-15",
+    "herdrVersion": "0.9.5",
+    "note": "`unknown` for about four seconds after a start, then `working`. `working` is truthful while a turn runs. A turn ends at `done`, and `done` is not evidence of the outcome: it was shown while the agent was waiting on a decision."
+  },
+  "settings": {
+    "template": "adapters/claude-code/settings.template.json",
+    "target": ".claude/settings.json",
+    "personal": {
+      "file": ".claude/settings\u002elocal.json",
+      "plainKeys": ["$schema", "model", "effortLevel", "outputStyle", "language"]
+    }
+  },
+  "inputBox": {
+    "herdrAgent": "claude",
+    "boxLine": "^❯",
+    "emptyLine": "^❯\\s*$",
+    "checked": "2026-12-20",
+    "herdrVersion": "0.9.5",
+    "note": "The box row is the last row starting with `❯`, between two rules; empty, it is `❯` and a no-break space. The empty box often shows a dim suggestion (`Try \"…\"` in a fresh session, a next-step guess after a turn), and a cleared draft brings one back. Herdr's wait cannot see the dim style, so only the relay's read tells that box from a draft; the wait wakes on the row changing instead. Checked on Claude Code v2.1.348."
+  },
+  "guardrails": ["command-shape-hook", "deny-list"]
+}

@@ -1,0 +1,88 @@
+{
+  "harness": "agy",
+  "name": "Antigravity",
+  "suggestOrder": 3,
+  "modelList": {"args": ["models"], "format": "lines", "pattern": "^(?<model>[^\\t]+?)\\t", "makers": {"gemini": "google", "claude": "anthropic", "gpt": "openai"}},
+  "starter": {"provider": "google", "builder": "gemini-helium-medium", "reviewer": "gemini-4-neon-medium", "dated": "2026-12-21"},
+  "firstRun": ["agy may ask you to trust a new worktree or approve a command such as a test run."],
+  "start": {
+    "command": "agy",
+    "args": ["--model", "{model}", "{toolset}", "--prompt-interactive", "{prompt}"]
+  },
+  "instructions": { "file": "AGENTS.md" },
+  "subagents": true,
+  "skillsDir": ".agents/skills",
+  "guard": "settings",
+  "userRules": true,
+  "reviewPrompt": {
+    "allowFrom": "agy/reviewer-settings.json",
+    "text": "Run one shell command per call: no `&&`, no `;`, no `echo`. Run only these commands: {commands}. Do not run tests or the check command; report each one as skipped, with the reason."
+  },
+  "buildDirectoryFlag": "--add-dir",
+  "sessionSettings": { "flag": "--settings", "briefRead": "read_file", "userFile": ".gemini/antigravity-cli/settings.json" },
+  "toolSetWarnings": {
+    "coordinate": "agy coordinator: product-file edits are not blocked by the kit."
+  },
+  "toolSets": {
+    "coordinate": [
+      "--mode", "plan",
+      "--settings",
+      "{\"permissions\":{\"allow\":[\"read_file(.git/briefs)\",\"command(git)\",\"command(herdr)\",\"command(node scripts/dispatch.mjs)\",\"command(node scripts/land.mjs)\",\"command(node scripts/crew-status.mjs)\"]}}"
+    ],
+    "read-only": [
+      "--mode", "plan",
+      "--settings",
+      "{\"agentMode\":\"plan\",\"enableTerminalSandbox\":false,\"permissions\":{\"allow\":[\"command(git diff)\",\"command(git log)\",\"command(git show)\",\"command(git status)\",\"command(git merge-base)\",\"command(git rev-parse)\",\"command(cat)\",\"command(rg)\",\"command(ls)\",\"command(head)\",\"command(tail)\",\"command(wc)\"],\"deny\":[\"write_file(*)\",\"command(regex:^git (diff|log|show) .*--output.*$)\",\"command(regex:^rg .*--pre.*$)\",\"command(regex:^rg .*--hostname-bin.*$)\",\"command(regex:.*\\\\x3e.*)\"]}}"
+    ],
+    "review": [
+      "--mode",
+      "plan",
+      "--settings",
+      "{adapterDir}/agy/reviewer-settings.json"
+    ],
+    "review-headless": {
+      "headless": true,
+      "reason": "tool guard and output shape: non-interactive JSON review with reviewer-settings.json when a row opts in to headless review",
+      "args": [
+        "--model",
+        "{model}",
+        "--settings",
+        "{adapterDir}/agy/reviewer-settings.json",
+        "--output-format",
+        "json",
+        "-p",
+        "{prompt}"
+      ],
+      "output": {
+        "answer": ["response"],
+        "status": { "key": "status", "ok": ["SUCCESS"] },
+        "errorTexts": ["error"],
+        "denials": ["denied_actions"],
+        "stderrDenied": "headless mode cannot prompt for|auto-denied"
+      }
+    },
+    "build": [
+      "--mode",
+      "accept-edits",
+      "--sandbox",
+      "--settings",
+      "{\"agentMode\":\"accept-edits\",\"toolPermission\":\"proceed-in-sandbox\",\"enableTerminalSandbox\":true,\"permissions\":{\"allow\":[\"command(git status)\",\"command(git diff)\",\"command(git log)\",\"command(git show)\",\"command(git add)\",\"command(git commit)\",\"command(git rev-parse)\",\"command(git branch)\",\"command(git merge-base)\"]}}"
+    ]
+  },
+  "trust": {
+    "kind": "prompt",
+    "text": "Do you trust the contents of this project?",
+    "selection": "> Yes, I trust this folder\n  No, exit",
+    "footer": "↑/↓ Navigate · enter Confirm",
+    "statusPrefix": ["accept-edits · ", "auto · ", "plan · "],
+    "keys": "Enter",
+    "checkedVersion": "1.6.1"
+  },
+  "usage": {
+    "quota": {
+      "google": { "command": "agy", "args": ["usage", "--json"], "bucketKey": "window", "leftFraction": "remaining_fraction" }
+    }
+  },
+  "providers": ["google", "anthropic", "openai"],
+  "guardrails": ["reviewer-settings"]
+}

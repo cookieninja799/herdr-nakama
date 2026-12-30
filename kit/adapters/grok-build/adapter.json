@@ -1,0 +1,51 @@
+{
+  "harness": "grok-build",
+  "name": "Grok Build",
+  "suggestOrder": 4,
+  "modelList": {"args": ["models"], "format": "lines", "pattern": "^\\s*(?:[-*\\u2022]\\s+)?(?<model>grok-[\\w.-]+)"},
+  "starter": {"provider": "xai", "builder": "grok-4.7", "reviewer": "grok-4.6", "dated": "2026-12-21"},
+  "start": {
+    "command": "grok",
+    "args": ["--model", "{model}", "{toolset}", "{prompt}"]
+  },
+  "instructions": { "file": "AGENTS.md" },
+  "subagents": true,
+  "skillsDir": ".agents/skills",
+  "guard": "start-line",
+  "userRules": true,
+  "toolSets": {
+    "read-only": ["--sandbox", "read-only"],
+    "review": ["--sandbox", "read-only"],
+    "coordinate": [
+      "--permission-mode", "dontAsk",
+      "--allow", "Bash(git *)",
+      "--allow", "Bash(herdr *)",
+      "--allow", "Bash(node scripts/dispatch.mjs *)",
+      "--allow", "Bash(node scripts/land.mjs *)",
+      "--allow", "Bash(node scripts/crew-status.mjs *)",
+      "--allow", "Edit(docs/plans/**)"
+    ],
+    "build": ["--sandbox", "workspace"]
+  },
+  "trust": {
+    "kind": "flag",
+    "flag": "--trust",
+    "checkedVersion": "2.0.9"
+  },
+  "providers": ["xai"],
+  "passesEnv": true,
+  "herdrState": {
+    "checked": "2026-12-15",
+    "herdrVersion": "0.9.5",
+    "note": "`unknown` for about four seconds after a start, then a single `idle` sample before `working`. `working` is truthful while a turn runs. A turn ends at `done`, and `done` is not evidence of the outcome: it was shown after the agent had reported itself blocked."
+  },
+  "inputBox": {
+    "herdrAgent": "grok",
+    "boxLine": "^\\s*│ ❯",
+    "emptyLine": "^\\s*│ ❯\\s*│\\s*$",
+    "checked": "2026-12-20",
+    "herdrVersion": "0.9.5",
+    "note": "The box is framed: `│ ❯ <draft> │`. Empty, the row is the marker and spaces inside the frame. No suggestion text was seen in the empty box. Checked on Grok Build 2.0.15 with Grok 4.7."
+  },
+  "guardrails": []
+}

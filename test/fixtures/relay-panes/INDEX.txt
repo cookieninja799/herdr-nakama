@@ -1,0 +1,28 @@
+Raw pane captures for tickets 49 and 53. Each .txt pane read has a matching .note where listed.
+
+10-grok-codeblock-{recent,unwrapped}.txt — grok-build grok-4.7-medium — before / inside / after rendered code block
+10-claude-codeblock-{recent,unwrapped}.txt — claude-code haiku — same prompt; fences stripped
+12-grok-python-{recent,unwrapped}.txt — grok — python block then signed line; echo shows ```python
+12-claude-python-{recent,unwrapped}.txt — claude — python block then signed line
+13-claude-rawfence-{recent,unwrapped}.txt — claude — asked to emit raw backticks; pane stripped them
+14-grok-inside-last-{recent,unwrapped}.txt — grok — last signed line inside rendered block
+14-claude-inside-last-{recent,unwrapped}.txt — claude — last signed line inside rendered block
+16-grok-wrap-{recent,unwrapped}.txt — grok 48-col — wrapped NEEDS
+16-claude-wrap-{recent,unwrapped}.txt — claude 144-col then wrap — wrapped NEEDS
+17-grok-rewiden-{recent,unwrapped}.txt — grok re-read after 48 to 96
+17-grok-relay-read.txt — grok recent-unwrapped --lines 2000 (relay read)
+18-claude-echo-working-{recent,unwrapped}.txt — claude read while working
+18-claude-after-echo-{recent,unwrapped}.txt — claude after that turn
+20-claude-blocked-{recent,unwrapped}.txt — claude Write dialog, status blocked
+30-grok-fold-marker.txt — grok live read; signed line sits above a fold-marker row
+50-grok-short-pane-23rows.txt — grok short pane; drops the Thought marker row
+51-grok-narrow-54cols.txt — grok narrow 54-col pane; drops the Thought marker row
+60-claude-ellipsis-{recent,unwrapped}.txt — claude — real signed line ending in an ellipsis
+60-grok-ellipsis-{recent,unwrapped}.txt — grok — real signed line ending in an ellipsis
+61-claude-signed-then-dialog-{recent,unwrapped}.txt — claude Write dialog after a signed line; wrap-echo continuation looks signed
+62-claude-echo-working-{recent,unwrapped}.txt — claude read while working; wrap-echo continuation looks signed
+62-claude-echo-after-unwrapped.txt — claude after that wrap-echo turn settled
+63-grok-short-fold-unwrapped.txt — short pane fold; unfocused recent-unwrapped; signed reply absent
+63-grok-short-fold-recent.txt — short pane fold; same moment; recent still shows the later signed line
+63-grok-short-fold-unwrapped-focused.txt — short pane fold; focused recent-unwrapped; later signed line folded out
+63-grok-short-fold-recent-focused.txt — short pane fold; focused recent; later signed line folded out

@@ -1,0 +1,20 @@
+
+  wt-02 worktree sandbox:workspace ~/projects/example-project-02                           22k / 256k │ [Dashboard]
+
+
+     ❯ Do not use tools. Reply with exactly this markdown and nothing else:                               5:36 PM
+
+       DONE sniper v15153b: short-before …
+
+                                                          ▲
+
+     Worked for 2.9s
+
+
+                                                                                 Tight on space? Try /compact-mode
+
+  ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ ❯                                                                                                             │
+  ╰────────────────────────────────────────────────────────────────────────── Grok 4.7 (medium) · always-approve ─╯
+
+  Shift+Tab:mode  │  Ctrl+x:shortcuts                                                                     [unified]

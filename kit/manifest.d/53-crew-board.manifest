@@ -1,0 +1,5 @@
+# crew-board: the snapshot command. The reconciler merges ticket status, the call log, claims and Herdr's agent list into the snapshot every view reads; crew-render draws the table from the snapshot alone (uses call-log and host-label from 51, claims from 52, plan-check from 30, guardrail-config from 40, kit-paths from 50-dispatch)
+scripts/reconcile.mjs:scripts/reconcile.mjs
+scripts/crew-render.mjs:scripts/crew-render.mjs
+scripts/herdr-events.mjs:scripts/herdr-events.mjs
+scripts/crew-board.mjs:scripts/crew-board.mjs

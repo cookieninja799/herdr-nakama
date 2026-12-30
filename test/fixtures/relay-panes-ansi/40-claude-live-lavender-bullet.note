@@ -1,0 +1,1 @@
+Live Claude pane (sniper v148-check-49u, 2026-12-19, recent-unwrapped, ANSI and plain): the bullet-row signed line is painted 38;2;177;185;249, the same as the code rows; expected after-block line is the last signed line in the capture; the old SGR rule returned inside-block.

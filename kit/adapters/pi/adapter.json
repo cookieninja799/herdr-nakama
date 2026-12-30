@@ -1,0 +1,29 @@
+{
+  "harness": "pi",
+  "name": "pi",
+  "suggestOrder": 5,
+  "modelList": {"args": ["--list-models"], "format": "lines", "pattern": "^\\s*(?<backend>\\S+)\\s+(?<model>\\S+)", "backends": ["ollama", "lmstudio", "llama.cpp", "llamacpp", "vllm"]},
+  "firstRun": ["pi may ask you to trust a project folder. In a clone dispatch just made for a non-coordinator, pi loads the repo’s own extensions and settings without asking. It can also install missing packages listed in .pi/settings.json and start enabled MCP servers from .pi/mcp.json. Everywhere else, you answer any pi trust dialog."],
+  "start": {
+    "command": "pi",
+    "args": ["--provider", "{backend}", "--model", "{model}", "{toolset}", "{prompt}"]
+  },
+  "instructions": { "file": "AGENTS.md" },
+  "subagents": false,
+  "skillsDir": ".agents/skills",
+  "cloneLimits": true,
+  "guard": "start-line",
+  "toolSets": {
+    "read-only": ["--tools", "read,grep,find,ls", "--no-mcp"],
+    "review": ["--exclude-tools", "edit,write"],
+    "coordinate": ["--no-extensions", "-e", "{adapterDir}/pi/coordinate-guard.ts", "--no-mcp", "--no-approve", "--tools", "read,grep,find,ls,bash,edit,write"],
+    "build": []
+  },
+  "trust": {
+    "kind": "flag",
+    "flag": "--trust-kit-clone",
+    "checkedVersion": "1.9.0"
+  },
+  "providers": ["local"],
+  "guardrails": []
+}

@@ -1,0 +1,4 @@
+# call log: pure line builder/parser for the JSONL call log dispatch appends in the git directory; host-label is the pure host label dispatch stamps on a call line; append-line is the one append, which 52-crew-status also uses
+scripts/call-log.mjs:scripts/call-log.mjs
+scripts/host-label.mjs:scripts/host-label.mjs
+scripts/append-line.mjs:scripts/append-line.mjs

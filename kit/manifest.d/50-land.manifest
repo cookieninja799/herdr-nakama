@@ -1,0 +1,3 @@
+# land: lands a finished ticket branch on main (uses scripts/guardrail-config.mjs from 40 and scripts/kit-paths.mjs from 50-dispatch)
+scripts/land-decision.mjs:scripts/land-decision.mjs
+scripts/land.mjs:scripts/land.mjs

@@ -1,0 +1,2 @@
+# fetch-back: brings a candidate's branch back from a clone as <ticket>-<lane>-<k> (uses scripts/kit-paths.mjs and scripts/dispatch-core.mjs, which 50-dispatch.manifest ships, plus scripts/call-log.mjs from 51-call-log.manifest)
+scripts/fetch-back.mjs:scripts/fetch-back.mjs

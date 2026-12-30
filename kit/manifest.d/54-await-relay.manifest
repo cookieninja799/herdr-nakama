@@ -1,0 +1,2 @@
+# await-relay: waits for the line the relay left for the captain's own session (uses 50 dispatch for the relay, 51 call log for the open calls)
+scripts/await-relay.mjs:scripts/await-relay.mjs

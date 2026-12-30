@@ -1,0 +1,7 @@
+# Guardrail config and pre-commit hook
+# A ":keep" third field marks a file the user fills in: --force never replaces an edited one.
+templates/nakama.conf:.nakama.conf:keep
+scripts/guardrail-config.mjs:scripts/guardrail-config.mjs
+scripts/hooks/.gitattributes:scripts/hooks/.gitattributes
+scripts/hooks/pre-commit:scripts/hooks/pre-commit
+scripts/hooks/pre-commit.mjs:scripts/hooks/pre-commit.mjs

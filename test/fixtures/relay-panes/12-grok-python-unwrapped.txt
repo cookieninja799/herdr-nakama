@@ -1,0 +1,63 @@
+
+  wt-01 worktree sandbox:read-only ~/projects/example-project-01   18k / 256k │ [Dashboard]
+
+     Hooks loaded with 1 error. See /hooks or grok inspect.
+
+
+     ❯ Do not use any tools. Reply with exactly this markdown and nothing else:  11:37 AM
+
+       DONE sniper scout: before-block …
+
+
+     ◆ Thought for 0.2s
+
+     DONE sniper scout: before-block                                             11:37 AM
+
+     DONE sniper scout: inside-block
+     ◇ code   [Copy]
+
+     DONE sniper scout: after-block
+
+     Worked for 2.4s
+
+
+     ❯ Do not use any tools. Reply with exactly this markdown and nothing else:  11:38 AM
+
+       ```python …
+
+
+     ◆ Thought for 0.4s
+
+     print("scout-code-marker")                                                  11:38 AM
+     ◇ python   [Copy]
+
+     DONE sniper scout: after-python
+
+     Worked for 9.0s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ╭───────────────────────────────────────────────────────────────────────────────────────╮
+  │ ❯                                                                                     │
+  ╰────────────────────────────────────────────────── Grok 4.7 (medium) · always-approve ─╯
+
+  Shift+Tab:mode  │  Ctrl+x:shortcuts                                             [unified]

@@ -1,0 +1,10 @@
+# Role cards and brief templates. Cards name no harness; staffing picks one.
+docs/agents/roles/README.md:docs/agents/roles/README.md
+docs/agents/roles/navigator.md:docs/agents/roles/navigator.md
+docs/agents/roles/swordsman.md:docs/agents/roles/swordsman.md
+docs/agents/roles/sniper.md:docs/agents/roles/sniper.md
+docs/agents/roles/cook.md:docs/agents/roles/cook.md
+docs/agents/roles/doctor.md:docs/agents/roles/doctor.md
+docs/agents/roles/archaeologist.md:docs/agents/roles/archaeologist.md
+docs/agents/roles/briefs/sniper.md:docs/agents/roles/briefs/sniper.md
+docs/agents/roles/briefs/swordsman.md:docs/agents/roles/briefs/swordsman.md

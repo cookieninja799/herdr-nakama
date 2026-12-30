@@ -1,0 +1,4 @@
+# Plan check
+scripts/plan-check.mjs:scripts/plan-check.mjs
+scripts/check-plans.mjs:scripts/check-plans.mjs
+scripts/check-freshness.mjs:scripts/check-freshness.mjs

@@ -1,0 +1,70 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git reset --hard*)",
+      "Bash(git commit --no-v*)",
+      "Bash(git commit * --no-v*)",
+      "Bash(git commit -n*)",
+      "Bash(git commit -an*)",
+      "Bash(git commit --am*)",
+      "Bash(git add -f*)",
+      "Bash(git add --forc*)",
+      "Bash(git add * --forc*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(* | sh)",
+      "Bash(* | bash)",
+      "Bash(* | zsh)"
+    ],
+    "ask": [
+      "Bash(cat *.env)",
+      "Bash(cat *.env.*)",
+      "Bash(head *.env)",
+      "Bash(tail *.env)",
+      "Bash(less *.env)",
+      "Bash(more *.env)",
+      "Bash(grep * *.env)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "case \"${NAKAMA_ROLE-navigator}\" in navigator|helmsman) ;; *) exit 0;; esac; cd \"$CLAUDE_PROJECT_DIR\" 2>/dev/null || exit 0; unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR; c=\"$(git rev-parse --git-common-dir 2>/dev/null)\"; g=\"$(git rev-parse --git-dir 2>/dev/null)\"; if [ \"$g\" -ef \"$c\" ]; then r=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; else r=\"$c/..\"; [ \"$r/.git\" -ef \"$c\" ] || exit 0; fi; [ -n \"$r\" ] || exit 0; f=\"$r/scripts/adapters/claude-code/compact-reminder.mjs\"; [ -f \"$f\" ] || f=\"$r/kit/adapters/claude-code/compact-reminder.mjs\";[ -f \"$f\" ] && node \"$f\" 2>/dev/null; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": \"Only if this hook timed out or did not run: in a terminal outside the agent, run the kit's installer again in the main checkout (with --force if a hook file is there but damaged or edited), or see docs/agents/adapter-contract.md, Claude Code adapter.\"; r=.; no() { echo \"command-shape hook: $1; refusing. See docs/agents/adapter-contract.md, \\\"Claude Code adapter\\\".\" >&2; for f in . \"$r\"; do for k in scripts kit; do cat \"$f/$k/adapters/claude-code/hook-help.txt\" >&2 2>/dev/null && exit 2; done; done; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" || no \"cannot open the project folder\"; unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR; c=\"$(git rev-parse --git-common-dir 2>/dev/null)\" || c=; g=\"$(git rev-parse --git-dir 2>/dev/null)\" || g=; if [ -z \"$c\" ] || [ -z \"$g\" ]; then d=\"$(pwd -P)\"; while [ -n \"$d\" ] && [ ! -e \"$d/.git\" ]; do d=\"${d%/*}\"; done; [ ! -f \"$d/.git\" ] || no \"cannot find the main checkout\"; elif ! [ \"$g\" -ef \"$c\" ]; then r=\"$c/..\"; [ \"$r/.git\" -ef \"$c\" ] && [ \"$(git -C \"$r\" rev-parse --is-inside-work-tree)\" = true ] || no \"cannot find the main checkout\"; fi; h=\"$r/scripts/adapters/claude-code/command-shape-hook.mjs\"; [ -f \"$h\" ] || h=\"$r/kit/adapters/claude-code/command-shape-hook.mjs\"; [ -f \"$h\" ] || [ \"$r\" = . ] || no \"no copy in the main checkout\"; node \"$h\"; s=$?; case $s in 0|2) exit $s;; esac; no \"the main checkout's copy did not run\"",
+            "timeout": 10,
+            "onFailure": "block",
+            "replaces": [
+              "node \"$CLAUDE_PROJECT_DIR/scripts/adapters/claude-code/command-shape-hook.mjs\"",
+              "cd \"$CLAUDE_PROJECT_DIR\" || exit 2; unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR; r=.; c=\"$(git rev-parse --git-common-dir 2>/dev/null)\" || c=; g=\"$(git rev-parse --git-dir 2>/dev/null)\" || g=; if [ -z \"$c\" ] || [ -z \"$g\" ]; then d=\"$(pwd -P)\"; while [ -n \"$d\" ] && [ ! -e \"$d/.git\" ]; do d=\"${d%/*}\"; done; [ ! -f \"$d/.git\" ] || { echo \"command-shape hook: cannot find the main checkout; refusing\" >&2; exit 2; }; elif ! [ \"$g\" -ef \"$c\" ]; then r=\"$c/..\"; [ \"$r/.git\" -ef \"$c\" ] && [ \"$(git -C \"$r\" rev-parse --is-inside-work-tree)\" = true ] || { echo \"command-shape hook: cannot find the main checkout; refusing\" >&2; exit 2; }; fi; h=\"$r/scripts/adapters/claude-code/command-shape-hook.mjs\"; [ -f \"$h\" ] || h=\"$r/kit/adapters/claude-code/command-shape-hook.mjs\"; [ -f \"$h\" ] || [ \"$r\" = . ] || { echo \"command-shape hook: no copy in the main checkout; refusing\" >&2; exit 2; }; [ \"$r\" = . ] && exec node \"$h\"; node \"$h\"; s=$?; case $s in 0|2) exit $s;; esac; echo \"command-shape hook: the main checkout's copy did not run; refusing\" >&2; exit 2",
+              "no() { echo \"command-shape hook: $1; refusing. The guard is broken, so every command is refused. In a terminal outside the agent, run the kit's installer again, or remove the command-shape hook from .claude/settings.json. See docs/agents/adapter-contract.md, \\\"Claude Code adapter\\\".\" >&2; exit 2; }; cd \"$CLAUDE_PROJECT_DIR\" || no \"cannot open the project folder\"; unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR; r=.; c=\"$(git rev-parse --git-common-dir 2>/dev/null)\" || c=; g=\"$(git rev-parse --git-dir 2>/dev/null)\" || g=; if [ -z \"$c\" ] || [ -z \"$g\" ]; then d=\"$(pwd -P)\"; while [ -n \"$d\" ] && [ ! -e \"$d/.git\" ]; do d=\"${d%/*}\"; done; [ ! -f \"$d/.git\" ] || no \"cannot find the main checkout\"; elif ! [ \"$g\" -ef \"$c\" ]; then r=\"$c/..\"; [ \"$r/.git\" -ef \"$c\" ] && [ \"$(git -C \"$r\" rev-parse --is-inside-work-tree)\" = true ] || no \"cannot find the main checkout\"; fi; h=\"$r/scripts/adapters/claude-code/command-shape-hook.mjs\"; [ -f \"$h\" ] || h=\"$r/kit/adapters/claude-code/command-shape-hook.mjs\"; [ -f \"$h\" ] || [ \"$r\" = . ] || no \"no copy in the main checkout\"; node \"$h\"; s=$?; case $s in 0|2) exit $s;; esac; no \"the main checkout's copy did not run\""
+            ],
+            "precedence": {
+              "matcher": { "all": ["", "*"], "names": "^[\\w\\s,|-]*$", "split": "[|,]" },
+              "keys": ["type", "command", "timeout", "statusMessage", "async", "asyncRewake", "if", "shell", "args", "once", "onFailure", "$comment"],
+              "added": ["onFailure"],
+              "same": ["type"],
+              "atLeast": ["timeout"],
+              "allowed": { "async": [false], "asyncRewake": [false], "if": [""], "args": [], "shell": ["bash"], "onFailure": ["block"] },
+              "separate": ["if", "args", "shell"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Detect a repo check command.
+scripts/detect-check.mjs:scripts/detect-check.mjs
