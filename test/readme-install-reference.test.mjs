@@ -493,13 +493,20 @@ describe('README stranger quickstart (v1 356)', () => {
 
   const step1 = quickstart.slice(quickstart.indexOf('\n1. '), quickstart.indexOf('\n2. Start your harness'));
 
-  it('starts with npm in the target repo, then shows how to install from the public checkout', () => {
+  const blocks = (text) => [...text.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) =>
+    m[1].split('\n').map((line) => line.trim()).filter(Boolean),
+  );
+
+  it('step 1 installs from npm only, in the target repo', () => {
     assert.match(step1.split('```')[0], /root of the git repo you want the crew in/);
-    const bashBlocks = [...step1.matchAll(/```bash\n([\s\S]*?)```/g)].map((m) =>
-      m[1].split('\n').map((line) => line.trim()).filter(Boolean),
-    );
-    assert.deepEqual(bashBlocks[0], ['npx herdr-nakama']);
-    assert.deepEqual(bashBlocks[1], [
+    assert.deepEqual(blocks(step1), [['npx herdr-nakama']]);
+    assert.doesNotMatch(step1, /clone/i);
+  });
+
+  it('cloning is a separate option after the steps, for changing the kit', () => {
+    const option = quickstart.indexOf('\n### If you want to change the kit\n');
+    assert.ok(option > quickstart.indexOf('\n3. '), 'the clone option should come after the numbered steps');
+    assert.deepEqual(blocks(quickstart.slice(option))[0], [
       'git clone https://github.com/cookieninja799/herdr-nakama.git',
       'cd <your-repo>',
       'npx <path-to-this-checkout>',

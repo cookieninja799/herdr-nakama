@@ -233,14 +233,6 @@ In such a clone, Grok Build’s `--trust` can let project hooks run. A Claude Co
 
    To install one exact version, run `npx herdr-nakama@0.1.0`.
 
-   If you want to read or change the kit first, clone it into a separate folder. Then run your copy from the root of your own repo.
-
-   ```bash
-   git clone https://github.com/cookieninja799/herdr-nakama.git
-   cd <your-repo>
-   npx <path-to-this-checkout>
-   ```
-
 2. Start your harness, then ask it to run navigator-start
 
    Start it with the start command the installer printed (`Start every navigator session with ...`), the first session too. With `--skip-skills`, ask it to read and follow `docs/agents/skills/navigator-start/SKILL.md` instead of using a shortcut. If the installer prints a different path after `Start your harness, then ask it to read and follow`, use that path instead.
@@ -251,6 +243,16 @@ In such a clone, Grok Build’s `--trust` can let project hooks run. A Claude Co
 3. Start that new session and every later session with the same start command; `node scripts/setup-crew.mjs --start-command` prints it again. It brings the model you staffed as navigator, where the harness takes one. With `--skip-skills`, ask it to read and follow `docs/agents/skills/navigator/SKILL.md` instead of using a shortcut. If the installer prints a different path after `For later sessions, read and follow`, use that path instead. If you installed the shortcuts, use the one for your harness. In Claude Code run `claude --model <model>` and type `/navigator`. In Codex run `node docs/agents/adapters/codex/coordinate.mjs` and type `$navigator`; a plain `codex` lacks the rules that let `dispatch` and `land` run, and the session uses the model set in Codex. In the others, ask it to run navigator: in Antigravity run `agy --model <model>`, in Grok Build run `grok --model <model>` and in pi run `pi --provider <backend> --model <model>`. The navigator checks the handoff, queue and open panes, reports what needs you and recommends a next step. Tell it when to start the first ticket.
 
 > **Coming from Matt Pocock's skills?** `/navigator` takes the place of `/ea` (formerly `/chief-of-staff`) here. His is a general assistant that hands work to subagents and remembers what it learns. Ours, inspired by Kun Chen's First Mate, does one job: it runs a crew of coding agents on your repo, with set steps for building, reviewing and landing each ticket. His work is still underneath: the crew uses his skills for grilling, domain modeling, TDD, code review and bug diagnosis, and our retrospectives grew out of his `/retro`.
+
+### If you want to change the kit
+
+Clone it into a separate folder. Then, in place of step 1, run your copy from the root of your own repo.
+
+```bash
+git clone https://github.com/cookieninja799/herdr-nakama.git
+cd <your-repo>
+npx <path-to-this-checkout>
+```
 
 ### What the installer asks you
 
