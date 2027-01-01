@@ -1,6 +1,6 @@
 {
   "name": "herdr-nakama",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run a crew of AI coding agents on one project, inside Herdr. One agent builds each small ticket, another reviews it before it lands. Mix Claude Code, Codex and models from different companies. Experimental.",
   "keywords": ["ai-agents", "coding-agents", "multi-agent", "agent-orchestration", "claude-code", "codex", "herdr", "developer-tools", "cli"],
   "license": "MIT",

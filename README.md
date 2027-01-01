@@ -231,7 +231,7 @@ In such a clone, Grok Build’s `--trust` can let project hooks run. A Claude Co
    npx herdr-nakama
    ```
 
-   To install one exact version, run `npx herdr-nakama@0.1.0`.
+   To install one exact version, run `npx herdr-nakama@0.1.1`.
 
 2. Start your harness, then ask it to run navigator-start
 

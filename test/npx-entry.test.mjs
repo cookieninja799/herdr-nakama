@@ -285,7 +285,8 @@ describe('README Quickstart (v1 72)', () => {
     const version = readFileSync(join(REPO_ROOT, 'VERSION'), 'utf8').trim();
     assert.match(step1, /^ *npx herdr-nakama$/m);
     assert.ok(step1.includes(`npx herdr-nakama@${version}`), 'README is missing the pinned form');
-    assert.match(step1, /npx <path-to-this-checkout>/);
+    assert.doesNotMatch(step1, /path-to-this-checkout/);
+    assert.match(readme, /^npx <path-to-this-checkout>$/m);
   });
 
   it('no longer says there is no publish step, or names the github: form', () => {
